@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Soul Strokes | Turn your photo into an expressive painted portrait</title>
+<meta name="description" content="Upload a photo and Soul Strokes repaints it as a bold, expressive portrait: thick faceted brushstrokes, wild color in the skin, a moody painted background. Free, and your photo never leaves your device.">
+<meta name="theme-color" content="#14272b">
+<link rel="canonical" href="https://healthandwellnessmaps.com/soulstrokes/">
+<meta property="og:title" content="Soul Strokes: your photo, painted with soul">
+<meta property="og:description" content="Turn any portrait into a bold, expressive painting with thick brushstrokes and wild color. Free, private, right in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://healthandwellnessmaps.com/soulstrokes/">
+<meta property="og:site_name" content="Soul Strokes by Health &amp; Wellness Maps">
+<meta property="og:image" content="https://healthandwellnessmaps.com/soulstrokes/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Soul Strokes: your photo, painted with soul">
+<meta name="twitter:description" content="Bold, expressive painted portraits from your photos. Free and private.">
+<meta name="twitter:image" content="https://healthandwellnessmaps.com/soulstrokes/img/og.jpg">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/caveat-brush.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./" aria-label="Soul Strokes home"><img src="img/favicon.svg" alt="" width="30" height="30"><span>Soul Strokes</span></a>
+  <a class="home" href="/">Health &amp; Wellness Maps</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">A free portrait studio</p>
+      <h1>Your photo, <em>painted with soul.</em></h1>
+      <p class="lede">Upload a portrait and watch it get repainted the way an expressive painter would do it: thick faceted strokes, fearless color in the skin, and a moody painted background.</p>
+      <div id="drop" class="drop">
+        <label class="btn primary" for="file">Choose a photo</label>
+        <label class="btn ghost" for="camera">Take a selfie</label>
+        <input id="file" type="file" accept="image/*" hidden>
+        <input id="camera" type="file" accept="image/*" capture="user" hidden>
+        <p class="drop-hint">or drag a photo anywhere onto this page</p>
+      </div>
+      <p class="privacy"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Zm-1 14-4-4 1.4-1.4L11 13.2l4.6-4.6L17 10l-6 6Z"/></svg> Private by design: your photo never leaves your device. All the painting happens right here in your browser. Nothing is uploaded or stored.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <figure class="frame tilt-l"><img src="img/sample-1.jpg" alt="" loading="eager"></figure>
+      <figure class="frame tilt-r"><img src="img/sample-2.jpg" alt="" loading="eager"></figure>
+    </div>
+  </section>
+
+  <section id="studio" class="studio" hidden>
+    <div class="easel">
+      <div id="stage" class="stage" data-view="compare">
+        <img id="afterImg" class="layer" alt="Your Soul Strokes painting">
+        <div id="beforeWrap" class="layer before"><img id="beforeImg" alt="Your original photo"></div>
+        <div id="handle" class="handle" aria-hidden="true"><span></span></div>
+        <input id="split" class="split" type="range" min="0" max="100" value="50" aria-label="Slide to compare photo and painting">
+        <div id="progress" class="progress" hidden><div class="track"><div id="bar" class="bar"></div></div><p id="plabel">Preparing the canvas</p></div>
+      </div>
+      <div class="views" role="group" aria-label="View">
+        <button data-view="compare" aria-pressed="true">Before / after</button>
+        <button data-view="painting" aria-pressed="false">Painting</button>
+        <button data-view="photo" aria-pressed="false">Photo</button>
+      </div>
+      <p id="note" class="note"></p>
+    </div>
+
+    <aside class="panel">
+      <h2>Studio controls</h2>
+      <label class="ctl">Style strength <input id="strength" type="range" min="20" max="100" value="85"><output>85%</output></label>
+      <label class="ctl">Stroke size <input id="size" type="range" min="60" max="160" value="100"><output>100%</output></label>
+      <label class="ctl">Background
+        <select id="bg">
+          <option value="auto">Auto</option>
+          <option value="bluegreen">Deep blue-green</option>
+          <option value="violet">Violet</option>
+          <option value="teal">Teal</option>
+        </select>
+      </label>
+      <label class="check"><input id="tight" type="checkbox" checked> Close-crop to head and shoulders</label>
+      <div class="actions">
+        <button id="reroll" class="btn ghost" disabled>Re-roll strokes</button>
+        <button id="download" class="btn primary" disabled>Download PNG</button>
+        <button id="share" class="btn ghost" hidden>Share</button>
+        <button id="newPhoto" class="btn link">Try another photo</button>
+      </div>
+      <p class="tip">Tip: a well-lit, close-up face looking toward the camera gives the most striking result.</p>
+    </aside>
+  </section>
+
+  <section class="how">
+    <h2>How the painting is made</h2>
+    <ol>
+      <li><strong>Read the face.</strong> An on-device guide finds the eyes, brows, nose and lips, and separates you from the background.</li>
+      <li><strong>Mix a bold palette.</strong> Light planes go warm yellow-orange, mid-tones go red and magenta, shadows go teal, blue and violet.</li>
+      <li><strong>Lay the strokes.</strong> Thousands of flat, wide strokes go down coarse to fine and curve with the form of the cheeks, brow and jaw.</li>
+      <li><strong>Finish by hand.</strong> Dark accents at the brows, eyes and lips, detailed eyes, a canvas texture and a signature.</li>
+    </ol>
+  </section>
+
+  <section class="wellness">
+    <div>
+      <h2>Art is good medicine</h2>
+      <p>Seeing yourself through a painter's eyes is a small act of self-compassion. Make a portrait of yourself, a friend or someone you miss, and see the color that was always there. Soul Strokes is part of <a href="/">Health &amp; Wellness Maps</a>, a home for local wellness on Cape Cod.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>&copy; 2026 Soul Strokes · a <a href="/">Health &amp; Wellness Maps</a> creative project</span>
+  <span>Free to use · Photos stay on your device · Sample portraits: NASA (public domain)</span>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
