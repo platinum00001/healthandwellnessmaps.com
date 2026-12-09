@@ -46,7 +46,7 @@
   },
   {
    "id": "science",
-   "name": "Science, history & culture",
+   "name": "Science, culture & history",
    "color": "#b45309"
   },
   {
@@ -394,6 +394,43 @@
    "what": "Park here and ride the free Steamship Authority shuttle to the Woods Hole terminal.",
    "when": "Call the parking line (508) 457-7275 for lot status before you go.",
    "src": "steamshipauthority.com parking"
+  },
+  {
+   "id": "whff",
+   "cat": "science",
+   "name": "Woods Hole Film Festival",
+   "lat": 41.52476,
+   "lng": -70.67091,
+   "address": "Office: 89 Water St, Second Floor, Woods Hole, MA 02543 (mailing: PO Box 624, Woods Hole, MA 02543)",
+   "phone": "508-495-FILM",
+   "web": "https://woodsholefilmfestival.org",
+   "what": "Independent film festival and year-round film programs in the village.",
+   "when": "Office hours: weekdays and Saturdays, 10 AM–6 PM. The 36th festival runs July 31–August 7, 2027.",
+   "src": "woodsholefilmfestival.org/contact-us"
+  },
+  {
+   "id": "rachel-carson",
+   "cat": "science",
+   "name": "Rachel Carson statue, Waterfront Park",
+   "lat": 41.52508,
+   "lng": -70.67277,
+   "address": "Waterfront Park, Water St, Woods Hole, MA 02543",
+   "web": "https://www.mbl.edu/news/rachel-carson-statue-be-dedicated-woods-hole-july-14",
+   "what": "Life-size bronze of marine biologist and author Rachel Carson, seated on a bench and looking out to sea. Benches nearby.",
+   "when": "Public park. Open any day.",
+   "src": "MBL, Rachel Carson statue dedication"
+  },
+  {
+   "id": "mary-garden",
+   "cat": "science",
+   "name": "The Mary Garden & historical marker",
+   "lat": 41.5279,
+   "lng": -70.6702,
+   "address": "Millfield St at Bell Tower Lane, Woods Hole, MA 02543",
+   "web": "https://www.hmdb.org/m.asp?m=305631",
+   "what": "Public garden, believed to be the first Mary's Garden in the country, beside the Angelus Bell Tower and opposite St. Joseph's Chapel.",
+   "when": "Public garden. Open any day.",
+   "src": "Historical Marker Database; Woods Hole Historical Museum"
   }
  ],
  "cards": [
