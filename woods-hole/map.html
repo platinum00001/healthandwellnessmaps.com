@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Woods Hole Health & Wellness Map | Health & Wellness Maps</title>
+<meta name="description" content="A free, interactive Woods Hole wellness map: yoga and wellbeing, the Shining Sea Bikeway, Nobska Light, cafés open now, WHOI and the Titanic story, and car-free ways to get there.">
+<meta name="theme-color" content="#0f766e">
+<link rel="canonical" href="https://healthandwellnessmaps.com/woods-hole/map.html">
+<meta property="og:title" content="Woods Hole Health & Wellness Map | Health & Wellness Maps">
+<meta property="og:description" content="A free, interactive Woods Hole wellness map: yoga and wellbeing, the Shining Sea Bikeway, Nobska Light, cafés open now, WHOI and the Titanic story, and car-free ways to get there.">
+<meta property="og:url" content="https://healthandwellnessmaps.com/woods-hole/map.html">
+<meta property="og:image" content="https://healthandwellnessmaps.com/woods-hole/img/woods-hole-harbor.jpg">
+<meta property="og:site_name" content="Health &amp; Wellness Maps">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M32 54s16-14 16-27a16 16 0 0 0-32 0c0 13 16 27 16 27z' fill='%23ecfdf5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+:root{--teal:#0f766e;--teal-d:#0b4f4a;--mint:#ecfdf5;--mint-2:#d1fae5;--ink:#0f2a2a;--muted:#4b6362;--line:#d6e7e3;--navy:#14234a}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:#f7fbfa;font-size:15px;line-height:1.5;display:flex;flex-direction:column}
+a{color:var(--teal)}
+header{background:#fff;border-bottom:1px solid var(--line);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;color:var(--ink);text-decoration:none}.logo svg{width:30px;height:30px}.logo span{color:var(--teal)}
+nav{display:flex;gap:4px;flex-wrap:wrap}nav a{font-weight:700;font-size:.86rem;color:var(--teal-d);padding:7px 11px;border-radius:999px;text-decoration:none}nav a:hover,nav a[aria-current]{background:var(--mint-2)}
+.layout{flex:1;display:grid;grid-template-columns:410px 1fr;min-height:0}
+#side{overflow:auto;background:#fff;border-right:1px solid var(--line);padding:16px 16px 30px}
+#map{min-height:320px}
+h1{font-size:1.35rem;line-height:1.2;margin-bottom:4px}.sub{color:var(--muted);font-size:.86rem}
+input{width:100%;border:1px solid var(--line);font:inherit;padding:9px 11px;border-radius:10px;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font:600 .78rem inherit;font-family:inherit;cursor:pointer;display:flex;align-items:center;gap:6px}
+.chip i{width:10px;height:10px;border-radius:50%}.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.item{padding:11px 6px;border-bottom:1px solid var(--line);cursor:pointer;display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:start}
+.item:hover,.item.sel{background:var(--mint)}
+.num{width:26px;height:26px;border-radius:50%;color:#fff;font-weight:800;font-size:.78rem;display:flex;align-items:center;justify-content:center}
+.item b{display:block;font-size:.93rem}.item small{color:var(--muted);font-size:.8rem}
+.grid{font:800 .72rem inherit;font-family:inherit;color:var(--navy);background:#eef2ff;border-radius:6px;padding:2px 6px;white-space:nowrap}
+.box{background:var(--mint);border:1px solid var(--line);border-radius:14px;padding:12px 13px;margin:12px 0;font-size:.86rem}
+.box h3{font-size:.95rem;margin-bottom:4px}
+.slot{border:2px dashed #94a3b8;background:#fff;border-radius:14px;padding:11px 13px;margin:8px 0;font-size:.84rem}
+.slot b{color:var(--navy)}
+.detail{font-size:.86rem}.detail p{margin:4px 0}.detail .k{font-weight:700}
+.pin{width:28px;height:28px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
+.pin span{transform:rotate(45deg);color:#fff;font:800 11px "Plus Jakarta Sans",sans-serif}
+.glabel{font:800 14px "Plus Jakarta Sans",sans-serif;color:#14234a;background:rgba(255,255,255,.85);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.foot{font-size:.76rem;color:var(--muted);padding:8px 18px;background:#fff;border-top:1px solid var(--line)}
+.btn{display:inline-block;background:var(--teal);color:#fff;border-radius:10px;padding:8px 13px;font-weight:700;font-size:.84rem;text-decoration:none;margin:4px 6px 0 0}.btn.ghost{background:#fff;color:var(--teal-d);border:1px solid var(--line)}
+@media(max-width:860px){.layout{grid-template-columns:1fr;grid-template-rows:48vh auto}#map{order:-1}#side{border-right:0}}
+@media print{header,.foot,#side input,.chips{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="/" aria-label="Health and Wellness Maps home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0f766e"/><path d="M32 54s16-14 16-27a16 16 0 0 0-32 0c0 13 16 27 16 27z" fill="#ecfdf5"/><path d="M32 20v14M25 27h14" stroke="#0f766e" stroke-width="5" stroke-linecap="round"/></svg>Health&nbsp;&amp;&nbsp;Wellness&nbsp;<span>Maps</span></a>
+  <nav aria-label="Main"><a href="/woods-hole/">Woods Hole</a><a href="/woods-hole/map.html" aria-current="page">Wellness map</a><a href="/woods-hole/articles/">Articles</a><a href="/falmouth/">Falmouth</a></nav>
+</header>
+<div class="layout">
+<aside id="side">
+  <h1>Woods Hole Health &amp; Wellness Map</h1>
+  <p class="sub">A village of Falmouth · Free · <span id="checked"></span>. Grid squares A–F across, 1–4 down match the printable map.</p>
+  <div class="cta-row"><a class="btn" href="/woods-hole/print/woods-hole-wellness-map-17x11.pdf">Printable map (PDF)</a><a class="btn ghost" href="/woods-hole/articles/">Read the articles</a></div>
+  <input id="q" placeholder="Search: yoga, coffee, ferry, Titanic…" aria-label="Search the map">
+  <div class="chips" id="chips"></div>
+  <div id="detail"></div>
+  <div id="items"></div>
+  <div class="box" id="cards"></div>
+  <div class="box"><h3>Featured partner spots</h3><p>One local business per category — never two competitors in the same slot. Locally owned only.</p><div id="slots"></div><p style="margin-top:6px">Monthly plans from $250. Founding partners save 25%. Call <a href="tel:+17742475263">(774) 247-5263</a>.</p></div>
+  <p class="sub" id="note"></p>
+</aside>
+<div id="map" role="region" aria-label="Map of Woods Hole wellness places"></div>
+</div>
+<div class="foot">Hours and seasons change — call ahead. Map data © OpenStreetMap contributors. If you are in crisis, call or text 988 or dial 911.</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(function(){
+'use strict';
+var D,S={cat:'',q:'',sel:null},M={},map,$=function(s){return document.querySelector(s)};
+function h(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function cat(id){return D.categories.filter(function(c){return c.id===id})[0]}
+function gridOf(p){var g=D.grid;if(p.lat<g.south||p.lat>g.north||p.lng<g.west||p.lng>g.east)return 'Off map · Falmouth';
+ var c=Math.min(5,Math.floor((p.lng-g.west)/(g.east-g.west)*6)),r=Math.min(3,Math.floor((g.north-p.lat)/(g.north-g.south)*4));return g.cols[c]+g.rows[r]}
+function icon(p){return L.divIcon({className:'',html:'<div class="pin" style="background:'+cat(p.cat).color+'"><span>'+p.n+'</span></div>',iconSize:[28,28],iconAnchor:[14,28],popupAnchor:[0,-26]})}
+function vis(){var q=S.q.toLowerCase();return D.places.filter(function(p){if(S.cat&&p.cat!==S.cat)return false;return !q||(p.name+' '+p.what+' '+p.address+' '+cat(p.cat).name).toLowerCase().indexOf(q)>=0})}
+function draw(){Object.keys(M).forEach(function(k){map.removeLayer(M[k])});M={};
+ var v=vis();v.forEach(function(p){var m=L.marker([p.lat,p.lng],{icon:icon(p),title:p.name}).addTo(map);m.on('click',function(){show(p.id,false)});M[p.id]=m});
+ $('#items').innerHTML=v.map(function(p){return '<div class="item'+(S.sel===p.id?' sel':'')+'" data-id="'+p.id+'"><span class="num" style="background:'+cat(p.cat).color+'">'+p.n+'</span><span><b>'+h(p.name)+'</b><small>'+h(cat(p.cat).name)+' · '+h(p.when)+'</small></span><span class="grid">'+h(p.grid)+'</span></div>'}).join('')||'<p class="sub" style="margin:10px 0">Nothing matches. Try another word.</p>';
+ document.querySelectorAll('.item').forEach(function(el){el.onclick=function(){show(el.dataset.id,true)}});
+}
+function show(id,fly){var p=D.places.filter(function(x){return x.id===id})[0];S.sel=id;
+ var rows=['<div class="box detail"><h3>'+p.n+'. '+h(p.name)+'</h3><p>'+h(p.what)+'</p>','<p><span class="k">When:</span> '+h(p.when)+'</p>','<p><span class="k">Where:</span> '+h(p.address)+' · Grid '+h(p.grid)+'</p>'];
+ if(p.phone)rows.push('<p><span class="k">Call:</span> <a href="tel:+1'+p.phone.replace(/\D/g,'')+'">'+h(p.phone)+'</a></p>');
+ if(p.email)rows.push('<p><span class="k">Email:</span> <a href="mailto:'+h(p.email)+'">'+h(p.email)+'</a></p>');
+ if(p.web)rows.push('<p><a href="'+h(p.web)+'" target="_blank" rel="noopener">Official site →</a></p>');
+ rows.push('<p class="sub">Source: '+h(p.src)+' · '+h(D.checked)+'</p></div>');
+ $('#detail').innerHTML=rows.join('');
+ if(fly)map.flyTo([p.lat,p.lng],17,{duration:.6});
+ M[p.id]&&M[p.id].bindPopup('<b>'+h(p.name)+'</b><br>'+h(cat(p.cat).name)+' · '+h(p.grid)).openPopup();
+ draw();$('#detail').scrollIntoView({block:'nearest'});
+}
+function chips(){$('#chips').innerHTML='<button class="chip'+(!S.cat?' on':'')+'" data-c="">All</button>'+D.categories.map(function(c){return '<button class="chip'+(S.cat===c.id?' on':'')+'" data-c="'+c.id+'"><i style="background:'+c.color+'"></i>'+h(c.name)+'</button>'}).join('');
+ document.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){S.cat=b.dataset.c;chips();draw()}})}
+function grid(){var g=D.grid,i;var st={color:'#14234a',weight:1,opacity:.45,dashArray:'4 4',interactive:false};
+ for(i=0;i<=6;i++){var x=g.west+(g.east-g.west)*i/6;L.polyline([[g.south,x],[g.north,x]],st).addTo(map)}
+ for(i=0;i<=4;i++){var y=g.north-(g.north-g.south)*i/4;L.polyline([[y,g.west],[y,g.east]],st).addTo(map)}
+ g.cols.forEach(function(c,k){L.marker([g.north,g.west+(g.east-g.west)*(k+.5)/6],{icon:L.divIcon({className:'',html:'<span class="glabel">'+c+'</span>',iconSize:[20,18],iconAnchor:[10,22]}),interactive:false}).addTo(map)});
+ g.rows.forEach(function(r,k){L.marker([g.north-(g.north-g.south)*(k+.5)/4,g.west],{icon:L.divIcon({className:'',html:'<span class="glabel">'+r+'</span>',iconSize:[18,18],iconAnchor:[24,9]}),interactive:false}).addTo(map)});
+}
+fetch('/woods-hole/data/places.json').then(function(r){return r.json()}).then(function(d){D=d;
+ D.places.forEach(function(p,i){p.n=i+1;p.grid=gridOf(p)});
+ $('#checked').textContent=D.checked;$('#note').textContent=D.note;
+ $('#cards').innerHTML='<h3>Getting around</h3>'+D.cards.map(function(c){return '<p><b>'+h(c.name)+'</b> — '+h(c.what)+' <a href="tel:+1'+c.phone.replace(/\D/g,'')+'">'+h(c.phone)+'</a>. '+h(c.address)+'.</p>'}).join('')+'<p><b>Car-free tip:</b> park at the Palmer Avenue Lot and ride the free ferry shuttle, or bike the Shining Sea Bikeway into the village.</p>';
+ $('#slots').innerHTML=D.categories.map(function(c){return '<div class="slot"><b>Featured '+h(c.name)+' partner</b> — open. Your business here, pinned and on the printed map.</div>'}).join('');
+ map=L.map('map',{scrollWheelZoom:true}).setView([41.5265,-70.668],14);
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+ grid();chips();draw();
+ var u=new URLSearchParams(location.search);if(u.get('place'))show(u.get('place'),true);if(u.get('cat')){S.cat=u.get('cat');chips();draw()}
+ $('#q').oninput=function(e){S.q=e.target.value;draw()};
+}).catch(function(){$('#items').innerHTML='<p class="sub">The map data did not load. Please refresh.</p>'});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,415 @@
+{
+ "title": "Woods Hole Health & Wellness Map",
+ "updated": "2026-12-08",
+ "checked": "Checked Dec 8, 2026",
+ "note": "Only businesses verified as operating on Dec 8, 2026 are pinned. Seasonal businesses closed for the winter are listed in the production plan and will be added when they reopen.",
+ "grid": {
+  "south": 41.5135,
+  "north": 41.549,
+  "west": -70.683,
+  "east": -70.64,
+  "cols": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "rows": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "categories": [
+  {
+   "id": "wellness",
+   "name": "Wellness & care",
+   "color": "#0f766e"
+  },
+  {
+   "id": "outdoor",
+   "name": "Fitness & outdoors",
+   "color": "#16a34a"
+  },
+  {
+   "id": "food",
+   "name": "Food & cafés",
+   "color": "#ea580c"
+  },
+  {
+   "id": "stay",
+   "name": "Places to stay",
+   "color": "#7c3aed"
+  },
+  {
+   "id": "science",
+   "name": "Science, history & culture",
+   "color": "#b45309"
+  },
+  {
+   "id": "transport",
+   "name": "Getting there",
+   "color": "#1d4ed8"
+  }
+ ],
+ "places": [
+  {
+   "id": "wh-wellbeing",
+   "cat": "wellness",
+   "name": "Woods Hole Wellbeing",
+   "lat": 41.52378,
+   "lng": -70.66945,
+   "address": "28A Water St, Woods Hole, MA 02543",
+   "phone": "508-274-2776",
+   "web": "https://www.woodsholewellbeing.com",
+   "what": "Private energy-healing sessions with sound bowls, and group sound baths.",
+   "when": "By appointment; text or call to book.",
+   "src": "woodsholewellbeing.com/contact"
+  },
+  {
+   "id": "yes-yoga",
+   "cat": "wellness",
+   "name": "Yes Yoga with Chelsea",
+   "lat": 41.52423,
+   "lng": -70.67054,
+   "address": "Woods Hole Community Hall, 68 Water St, Woods Hole, MA 02543",
+   "email": "chelsea@doyogawithchelsea.com",
+   "web": "https://www.yesyogacapecod.com",
+   "what": "Beginner–intermediate and intermediate–advanced yoga classes; some classes also on Zoom.",
+   "when": "December 2026 schedule: Tue & Sat 9:30 AM, Wed 6 AM. Check the online schedule.",
+   "src": "yesyogacapecod.com schedule"
+  },
+  {
+   "id": "wh-dental",
+   "cat": "wellness",
+   "name": "Woods Hole Dental Associates",
+   "lat": 41.5249,
+   "lng": -70.67084,
+   "address": "91 Water St, Suite A, Woods Hole, MA 02543",
+   "phone": "(508) 548-6655",
+   "web": "https://www.barnstabledental.com",
+   "what": "General dentistry in the village.",
+   "when": "Call for appointments.",
+   "src": "WebMD and denTEL listings; practice site barnstabledental.com"
+  },
+  {
+   "id": "bikeway",
+   "cat": "outdoor",
+   "name": "Shining Sea Bikeway — Woods Hole end",
+   "lat": 41.5236,
+   "lng": -70.6676,
+   "address": "Near the Steamship Authority lot, Woods Hole (path runs north along Surf Drive)",
+   "web": "https://www.falmouthma.gov/1362/The-Shining-Sea-Bikeway",
+   "what": "10.7-mile paved rail trail to North Falmouth. Walk, run, bike or ski it in winter.",
+   "when": "Open year-round. Free.",
+   "src": "Town of Falmouth"
+  },
+  {
+   "id": "nobska",
+   "cat": "outdoor",
+   "name": "Nobska Light",
+   "lat": 41.51579,
+   "lng": -70.65514,
+   "address": "233 Nobska Rd, Woods Hole, MA 02543",
+   "phone": "774-763-6453",
+   "web": "https://friendsofnobska.org",
+   "what": "1876 lighthouse over Vineyard Sound. Grounds are a public landmark; tower tours are seasonal.",
+   "when": "Grounds open dawn to dusk. 2026 tower tours ended Oct 6; 2027 dates to be announced.",
+   "src": "friendsofnobska.org"
+  },
+  {
+   "id": "nobska-beach",
+   "cat": "outdoor",
+   "name": "Nobska Beach",
+   "lat": 41.51734,
+   "lng": -70.65898,
+   "address": "Nobska Rd, Woods Hole, MA 02543",
+   "web": "https://www.falmouthma.gov",
+   "what": "Town beach on Vineyard Sound below Nobska Light. A winter beach walk with island views.",
+   "when": "Year-round walking. Summer parking rules: check the Town of Falmouth.",
+   "src": "OpenStreetMap; Town of Falmouth"
+  },
+  {
+   "id": "stoney-beach",
+   "cat": "outdoor",
+   "name": "Stoney Beach",
+   "lat": 41.52909,
+   "lng": -70.67438,
+   "address": "Buzzards Bay side of Woods Hole village",
+   "web": "https://www.falmouthma.gov",
+   "what": "Small beach on Buzzards Bay, a short walk from the science campuses.",
+   "when": "Year-round walking. Summer parking rules: check the Town of Falmouth.",
+   "src": "OpenStreetMap; Town of Falmouth"
+  },
+  {
+   "id": "knob",
+   "cat": "outdoor",
+   "name": "The Knob",
+   "lat": 41.54282,
+   "lng": -70.6572,
+   "address": "End of Quissett Harbor Rd, Quissett, Falmouth",
+   "web": "https://saltpondsanctuaries.org/the-knob/",
+   "what": "A 12-acre Salt Pond Areas Bird Sanctuaries preserve: a short trail to a rocky point at the mouth of Quissett Harbor, with Buzzards Bay views.",
+   "when": "Open 8 AM to sunset. Free, very limited parking. Leash dogs; stay on marked trails.",
+   "src": "saltpondsanctuaries.org/the-knob"
+  },
+  {
+   "id": "spohr",
+   "cat": "outdoor",
+   "name": "Spohr Gardens",
+   "lat": 41.54237,
+   "lng": -70.64222,
+   "address": "45 Fells Rd, Falmouth, MA 02540",
+   "web": "https://www.spohrgardens.org",
+   "what": "Free public garden on Oyster Pond. Daffodils in April.",
+   "when": "Open daily 8 AM–8 PM. Free.",
+   "src": "spohrgardens.org"
+  },
+  {
+   "id": "rideaway",
+   "cat": "outdoor",
+   "name": "RideAway Adventures — bike rentals",
+   "lat": 41.5262,
+   "lng": -70.6716,
+   "address": "Bikes staged at the MBL Swope Center racks, Woods Hole",
+   "phone": "508-247-0827",
+   "web": "https://www.rideawayadventures.com",
+   "what": "Bike rentals for Woods Hole, with helmets and locks included.",
+   "when": "Book online or by phone.",
+   "src": "rideawayadventures.com/all-rentals/bike-rentals-woods-hole"
+  },
+  {
+   "id": "pie",
+   "cat": "food",
+   "name": "Pie in the Sky Bakery & Café",
+   "lat": 41.52336,
+   "lng": -70.66886,
+   "address": "10 Water St, Woods Hole, MA 02543",
+   "phone": "508-540-5475",
+   "web": "https://www.piecoffee.com",
+   "what": "Scratch-made baked goods and house-roasted coffee.",
+   "when": "Open 364 days a year.",
+   "src": "piecoffee.com; woodshole.com What's Open"
+  },
+  {
+   "id": "coffee-obsession",
+   "cat": "food",
+   "name": "Coffee Obsession",
+   "lat": 41.52389,
+   "lng": -70.66963,
+   "address": "38 Water St, Woods Hole, MA 02543",
+   "phone": "508-540-8130",
+   "web": "https://www.coffeeobsession.com",
+   "what": "Independent coffeehouse on Water Street.",
+   "when": "Mon–Sat, morning to 3 PM. Closed Sunday.",
+   "src": "coffeeobsession.com; woodshole.com What's Open"
+  },
+  {
+   "id": "captain-kidd",
+   "cat": "food",
+   "name": "The Captain Kidd",
+   "lat": 41.52459,
+   "lng": -70.67071,
+   "address": "77 Water St, Woods Hole, MA 02543",
+   "phone": "(508) 548-8563",
+   "web": "https://www.thecaptainkidd.com",
+   "what": "Waterfront restaurant and bar on Eel Pond — the Falmouth Road Race starts out front.",
+   "when": "Season April–December. Closed Wednesdays.",
+   "src": "thecaptainkidd.com; woodshole.com What's Open"
+  },
+  {
+   "id": "leeside",
+   "cat": "food",
+   "name": "Quahog Republic Leeside Pub",
+   "lat": 41.52323,
+   "lng": -70.66955,
+   "address": "29 Railroad Ave, Woods Hole, MA 02543",
+   "phone": "508-495-2984",
+   "web": "https://www.quahogrepublic.com/leeside",
+   "what": "Year-round neighborhood pub near the ferry.",
+   "when": "Open daily, noon–9 PM.",
+   "src": "quahogrepublic.com/leeside; woodshole.com What's Open"
+  },
+  {
+   "id": "wsk",
+   "cat": "food",
+   "name": "Water Street Kitchen",
+   "lat": 41.5241,
+   "lng": -70.67016,
+   "address": "56 Water St, Woods Hole, MA 02543",
+   "phone": "508-540-5656",
+   "web": "https://www.waterstreetkitchen.com",
+   "what": "Chef-owned seasonal New American kitchen.",
+   "when": "Season February–December, with a winter break in January. Check the site for dates.",
+   "src": "waterstreetkitchen.com; woodshole.com What's Open"
+  },
+  {
+   "id": "wh-inn",
+   "cat": "stay",
+   "name": "Woods Hole Inn",
+   "lat": 41.52372,
+   "lng": -70.66935,
+   "address": "28 Water St, Woods Hole, MA 02543",
+   "phone": "508-495-0248",
+   "web": "https://www.woodsholeinn.com",
+   "what": "Historic inn across from the ferry, a block from Water Street dining.",
+   "when": "Open year-round.",
+   "src": "woodsholeinn.com; woodshole.com What's Open"
+  },
+  {
+   "id": "wh-passage",
+   "cat": "stay",
+   "name": "Woods Hole Passage Inn",
+   "lat": 41.54702,
+   "lng": -70.64561,
+   "address": "186 Woods Hole Rd, Falmouth, MA 02540",
+   "phone": "508-548-9575",
+   "web": "https://www.woodsholepassage.com",
+   "what": "Inn on Woods Hole Road, between the village and Falmouth.",
+   "when": "Open year-round.",
+   "src": "woodsholepassage.com; woodshole.com What's Open"
+  },
+  {
+   "id": "osdc",
+   "cat": "science",
+   "name": "WHOI Ocean Science Discovery Center",
+   "lat": 41.52453,
+   "lng": -70.66838,
+   "address": "15 School St, Woods Hole, MA 02543",
+   "phone": "(508) 289-2252",
+   "web": "https://www.whoi.edu/who-we-are/visit-whoi/ocean-science-discovery-center/",
+   "what": "Free exhibits on ocean science, including a full-size model of the Alvin submersible's personnel sphere — the sub that dove on the Titanic in 1986.",
+   "when": "Closed November to mid-April. Summer: daily 11 AM–5 PM.",
+   "src": "whoi.edu visitor page"
+  },
+  {
+   "id": "aquarium",
+   "cat": "science",
+   "name": "Woods Hole Science Aquarium (NOAA)",
+   "lat": 41.52543,
+   "lng": -70.67409,
+   "address": "166 Water St, Woods Hole, MA 02543",
+   "web": "https://www.fisheries.noaa.gov/new-england-mid-atlantic/about-us/woods-hole-science-aquarium",
+   "what": "The nation's oldest public marine aquarium, founded 1875.",
+   "when": "Closed for renovations. NOAA expects to reopen in early 2027; no date announced.",
+   "src": "NOAA Fisheries visit page"
+  },
+  {
+   "id": "mbl",
+   "cat": "science",
+   "name": "Marine Biological Laboratory",
+   "lat": 41.52562,
+   "lng": -70.6724,
+   "address": "7 MBL St, Woods Hole, MA 02543",
+   "web": "https://www.mbl.edu",
+   "what": "Working research campus since 1888. Enjoy it from the street and official visitor programs — not the labs.",
+   "when": "Visitor exhibits are seasonal; check mbl.edu.",
+   "src": "mbl.edu; woodshole.com What's Open"
+  },
+  {
+   "id": "museum",
+   "cat": "science",
+   "name": "Woods Hole Historical Museum",
+   "lat": 41.52349,
+   "lng": -70.66784,
+   "address": "579 Woods Hole Rd, Woods Hole, MA 02543",
+   "web": "https://woodsholemuseum.org",
+   "what": "Village history, boats and archives.",
+   "when": "Galleries open in summer (2026: June 13–Sept 26). Check for 2027 dates.",
+   "src": "woodsholemuseum.org/visit"
+  },
+  {
+   "id": "library",
+   "cat": "science",
+   "name": "Woods Hole Public Library",
+   "lat": 41.52346,
+   "lng": -70.66812,
+   "address": "581 Woods Hole Rd, Woods Hole, MA 02543",
+   "phone": "(508) 548-8961",
+   "web": "https://woodsholepubliclibrary.org",
+   "what": "Village library — a warm winter stop with programs for all ages.",
+   "when": "Mon 1–8 PM; Tue, Thu, Fri, Sat 1–5:30 PM; Wed 10 AM–5:30 PM; closed Sun.",
+   "src": "woodsholepubliclibrary.org"
+  },
+  {
+   "id": "road-race",
+   "cat": "science",
+   "name": "Falmouth Road Race start",
+   "lat": 41.52468,
+   "lng": -70.67045,
+   "address": "Water St at the Captain Kidd, Woods Hole",
+   "web": "https://www.falmouthroadrace.com",
+   "what": "Since Aug 15, 1973, the seven-mile race has started here and run to Falmouth Heights.",
+   "when": "Race day is in August; check the race site for the date.",
+   "src": "falmouthroadrace.com; CapeCod.com"
+  },
+  {
+   "id": "drawbridge",
+   "cat": "science",
+   "name": "Eel Pond & the drawbridge",
+   "lat": 41.52545,
+   "lng": -70.6702,
+   "address": "Water St at Eel Pond, Woods Hole",
+   "what": "The small drawbridge on Water Street opens for boats in and out of Eel Pond. Winter home of the house floats.",
+   "when": "Public street; bridge openings vary.",
+   "src": "Town of Falmouth §269-22"
+  },
+  {
+   "id": "house-floats",
+   "cat": "science",
+   "name": "House floats viewpoint (Great Harbor)",
+   "lat": 41.5245,
+   "lng": -70.6765,
+   "address": "Great Harbor, toward Ram Island — view from the public shore",
+   "web": "https://www.capenews.net/falmouth/news/select-board-approves-woods-hole-houseboat-regulations/article_5f87a397-214f-504d-b07a-1f6c1270b1dd.html",
+   "what": "A summer community of cottages on pontoons, reached only by boat. Private homes — look from shore only.",
+   "when": "Moored mid-April to mid-November; stored in Eel Pond in winter.",
+   "src": "Cape News; Town of Falmouth §269-22"
+  },
+  {
+   "id": "ssa",
+   "cat": "transport",
+   "name": "Steamship Authority — Woods Hole Terminal",
+   "lat": 41.52263,
+   "lng": -70.67036,
+   "address": "1 Cowdry Rd, Woods Hole, MA 02543",
+   "phone": "(508) 477-8600",
+   "web": "https://www.steamshipauthority.com",
+   "what": "Ferries to Martha's Vineyard, about 45 minutes. No dockside parking.",
+   "when": "Year-round. Reservations (508) 477-8600; terminal (508) 548-3788.",
+   "src": "steamshipauthority.com"
+  },
+  {
+   "id": "palmer-lot",
+   "cat": "transport",
+   "name": "Palmer Avenue Lot & free shuttle",
+   "lat": 41.56003,
+   "lng": -70.61921,
+   "address": "286 Palmer Ave, Falmouth, MA 02540",
+   "phone": "(508) 457-7275",
+   "web": "https://www.steamshipauthority.com/traveling_today/parking",
+   "what": "Park here and ride the free Steamship Authority shuttle to the Woods Hole terminal.",
+   "when": "Call the parking line (508) 457-7275 for lot status before you go.",
+   "src": "steamshipauthority.com parking"
+  }
+ ],
+ "cards": [
+  {
+   "cat": "transport",
+   "name": "Falmouth Transport",
+   "phone": "(774) 247-5263",
+   "what": "Local rides to Woods Hole, Nobska Light and the ferry terminal. Listed with Falmouth Taxi.",
+   "address": "Office: 316 Gifford St, Falmouth, MA 02540"
+  },
+  {
+   "cat": "transport",
+   "name": "CCRTA Sealine bus",
+   "phone": "(800) 352-7155",
+   "what": "Free year-round bus, Monday–Saturday, between the Hyannis Transportation Center, Falmouth and the Woods Hole ferry docks. The WHOOSH trolley adds summer service (2026: June 27–Sept 7).",
+   "address": "Schedules at capecodrta.org"
+  }
+ ]
+}
