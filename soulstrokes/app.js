@@ -9,7 +9,7 @@ const els = {
   drop: $('#drop'), file: $('#file'), cam: $('#camera'), studio: $('#studio'), stage: $('#stage'),
   after: $('#afterImg'), before: $('#beforeImg'), beforeWrap: $('#beforeWrap'), slider: $('#split'), handle: $('#handle'),
   progress: $('#progress'), bar: $('#bar'), plabel: $('#plabel'),
-  strength: $('#strength'), size: $('#size'), bg: $('#bg'), tight: $('#tight'),
+  strength: $('#strength'), size: $('#size'), detail: $('#detail'), bg: $('#bg'), tight: $('#tight'),
   reroll: $('#reroll'), download: $('#download'), share: $('#share'), newPhoto: $('#newPhoto'), note: $('#note'),
 };
 
@@ -46,7 +46,7 @@ async function repaint() {
   try {
     await document.fonts.load("40px 'Caveat Brush'").catch(() => {});
     const res = await paintPortrait(state.src, state.analysis, {
-      seed: state.seed, strength: els.strength.value / 100, strokeScale: els.size.value / 100,
+      seed: state.seed, strength: els.strength.value / 100, strokeScale: els.size.value / 100, detail: els.detail.value / 100,
       background: els.bg.value, tight: els.tight.checked,
     }, (p, label) => { if (token !== state.token) throw new Error('cancelled'); setProgress(p, label); });
     if (token !== state.token) return;
@@ -78,7 +78,7 @@ document.addEventListener('paste', (e) => { const it = [...(e.clipboardData?.ite
 
 // controls
 let deb; const later = () => { clearTimeout(deb); deb = setTimeout(repaint, 220); };
-[els.strength, els.size].forEach((el) => { el.addEventListener('change', later); el.addEventListener('input', () => { el.nextElementSibling && (el.nextElementSibling.textContent = el.value + '%'); }); });
+[els.strength, els.size, els.detail].forEach((el) => { el.addEventListener('change', later); el.addEventListener('input', () => { el.nextElementSibling && (el.nextElementSibling.textContent = el.value + '%'); }); });
 els.bg.addEventListener('change', later); els.tight.addEventListener('change', later);
 els.reroll.addEventListener('click', () => { state.seed = (Math.random() * 1e9) | 0; repaint(); });
 
